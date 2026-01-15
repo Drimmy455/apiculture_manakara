@@ -1,0 +1,83 @@
+
+## 🚀 **Script d'initialisation**
+
+### **`scripts/setup_project.py`** (à la racine)
+#!/usr/bin/env python3
+"""
+Script d'initialisation du projet Apiculture Smart
+"""
+
+
+import sys
+import subprocess
+from pathlib import Path
+
+def create_structure():
+    """Crée la structure complète du projet."""
+    base_dirs = [
+        "backend/api/routes",
+        "backend/core",
+        "backend/crud",
+        "backend/models",
+        "backend/schemas",
+        "backend/utils",
+        "backend/alembic/versions",
+        "backend/tests",
+        "mobile_app",
+        "docs/tdr",
+        "docs/memoire",
+        "docs/schemas/bdd",
+        "docs/schemas/api",
+        "docs/schemas/architecture",
+        "docs/api/examples",
+        "docs/guides",
+        "data/samples",
+        "data/exports",
+        "data/imports",
+        "data/reports",
+        "data/qr_codes",
+        "scripts",
+    ]
+    
+    for directory in base_dirs:
+        Path(directory).mkdir(parents=True, exist_ok=True)
+        print(f"✓ Créé: {directory}")
+    
+    # Créer les fichiers .gitkeep dans les dossiers vides
+    empty_dirs = ["mobile_app", "data/exports", "data/qr_codes"]
+    for dir_path in empty_dirs:
+        (Path(dir_path) / ".gitkeep").touch()
+    
+    print("✓ Structure de dossiers créée avec succès!")
+
+def create_virtual_env():
+    """Crée un environnement virtuel."""
+    if not Path("venv").exists():
+        print("Création de l'environnement virtuel...")
+        subprocess.run([sys.executable, "-m", "venv", "venv"])
+        print("✓ Environnement virtuel créé")
+    else:
+        print("✓ Environnement virtuel existe déjà")
+
+def main():
+    print("🐝 Initialisation du projet Apiculture Smart")
+    print("=" * 50)
+    
+    create_structure()
+    create_virtual_env()
+    
+    print("\n📋 Prochaines étapes:")
+    print("1. Activer l'environnement virtuel:")
+    print("   source venv/bin/activate  # Linux/Mac")
+    print("   venv\\Scripts\\activate     # Windows")
+    print("\n2. Installer les dépendances:")
+    print("   cd backend && pip install -r requirements.txt")
+    print("\n3. Configurer l'environnement:")
+    print("   cp .env.example .env")
+    print("   # Éditer le fichier .env")
+    print("\n4. Lancer l'API:")
+    print("   uvicorn api.main:app --reload")
+    print("\n🎉 Projet prêt!")
+
+if __name__ == "__main__":
+    main()
